@@ -6,6 +6,7 @@ namespace OpenAPITools\Tests\Generator\PSR15\WebHook\DataTests;
 
 use OpenAPITools\Utils\File;
 use PHPUnit\Framework\Assert;
+use Psr\Http\Server\MiddlewareInterface;
 
 final class BasicWebHooks implements GeneratedFilesAssertion
 {
@@ -22,7 +23,7 @@ final class BasicWebHooks implements GeneratedFilesAssertion
 
         $middleware = GeneratedFiles::contents($files, 'WebHookMiddleware');
 
-        Assert::assertStringContainsString('final readonly class WebHookMiddleware implements Psr\\Http\\Server\\MiddlewareInterface', $middleware);
+        Assert::assertStringContainsString('final readonly class WebHookMiddleware implements ' . MiddlewareInterface::class, $middleware);
         Assert::assertStringContainsString('Internal\\WebHook\\WebHooks $webHooks', $middleware);
         Assert::assertStringContainsString('WebHookHandlerInterface $handler', $middleware);
         Assert::assertStringContainsString("private readonly array \$paths = ['/webhook']", $middleware);
